@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.paper-venv/
+.env
+.env.*
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.log
+*.zip
+/data/
+/mapdr_modular/vle_batch_*/
+/mapdr_modular/mini_associations.json
+/mapdr_modular/vle_manual_sources.json
+/mapdr_modular/vle_manual_symbols.json
