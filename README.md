@@ -1,10 +1,12 @@
-# MapDR 模块化复现
+# MapDR 复现
 
 这里包含 MapDR 论文规格的 VLE 分组、VLE 规则理解和 MEE 车道关联代码。VLE 的两个阶段各自加载 DeiT 和 BERT 初始化并独立训练。模型结构和公开设置见 [论文第 5 节](https://arxiv.org/html/2410.23780v3#S5) 与 [补充材料 I.2–I.3](https://openaccess.thecvf.com/content/CVPR2025/supplemental/Chang_Driving_by_the_CVPR_2025_supplemental.pdf)。
 
+端到端方案见 [RuleVLM 复现](rulevlm/README.md)，包含兼容官方模型的 MEE 预训练、LoRA SFT 和批量评测。
+
 ## 上传与运行
 
-将整个 `mapdr_paper_repro/` 放在 AutoDL 的 `/root/autodl-tmp/map_vlm/` 下。从 `mapdr_paper_repro/` 根目录执行命令。包内已有 144 个训练场景、18 个验证场景的标牌裁剪和 VLE 清单。MEE 读取同级项目下的 `../data/MapDR-mini/mapdr_mini/`。原始数据在其他位置时，用 `prepare_mee_data --dataset-root` 重新生成关联清单。
+从仓库根目录执行命令。[MapDR 官方仓库](https://github.com/MIV-XJTU/MapDR)提供 MapDR-mini 下载入口。将数据解压为 `类别/场景 UID/` 结构后，用 `prepare_mee_data --dataset-root` 生成关联清单，并用 `prepare_vle_data batch` 生成各划分的标牌裁剪和 OCR 结果。批量命令见下方「批量评测」，训练前分别准备 `train` 和 `val`。按符号补充方案复现已有实验还需要自行提供文中所述的手工标注。
 
 在已配置 CUDA PyTorch 和匹配 torchvision 的 Python 环境中运行：
 
